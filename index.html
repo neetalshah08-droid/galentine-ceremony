@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Galentine's Ceremony</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Comic Sans MS", cursive;
+    background: linear-gradient(135deg, #ff9ad5, #b794f4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+.page {
+    display: none;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 30px;
+    width: 600px;
+    box-shadow: 0 0 50px #ff9ad5;
+    animation: fadeIn 0.6s ease;
+}
+
+.active { display: block; }
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.yes {
+    background: white;
+    color: #ff4fa3;
+    font-weight: bold;
+}
+
+img {
+    width: 230px;
+    margin-top: 15px;
+    border-radius: 20px;
+}
+
+input {
+    padding:12px;
+    border-radius:15px;
+    border:none;
+    width:70%;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 0 -->
+<div class="page active" id="page0">
+    <h1>💖 Galentine's Ceremony 💖</h1>
+    <p>This ceremony contains glitter, destiny & emotional attachment ✨</p>
+    <button class="yes" onclick="nextPage(0,1)">Enter 💅</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+    <h2>💌 State Your Name</h2>
+    <input type="text" id="nameInput" placeholder="Full soulmate name">
+    <br><br>
+    <button class="yes" onclick="goToQuestions()">Continue ✨</button>
+</div>
+
+<!-- QUESTION 1 -->
+<div class="page" id="page2">
+    <h2>🍓 Sweet Decision</h2>
+    <!-- Sabrina Carpenter nail bite vibe -->
+    <img src="https://media.giphy.com/media/3o7TKTDn976rzVgky4/giphy.gif">
+    <p>Chocolate-covered strawberries or heart-shaped cookies?</p>
+    <button class="yes" onclick="nextPage(2,3)">🍓 Strawberries</button>
+    <button class="yes" onclick="nextPage(2,3)">🍪 Cookies</button>
+</div>
+
+<!-- QUESTION 2 -->
+<div class="page" id="page3">
+    <h2>💃 Night Energy</h2>
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+    <p>Slow dancing or karaoke nights?</p>
+    <button class="yes" onclick="nextPage(3,4)">Slow dancing 💞</button>
+    <button class="yes" onclick="nextPage(3,4)">Karaoke 🎤</button>
+</div>
+
+<!-- QUESTION 3 (UPDATED TV WATCHING GIF) -->
+<div class="page" id="page4">
+    <h2>📺 Screen Time</h2>
+    <!-- Friends watching TV together -->
+    <img src="https://media.giphy.com/media/3oEjI5VtIhHvK37WYo/giphy.gif">
+    <p>Rom-com marathon or reality TV binge?</p>
+    <button class="yes" onclick="nextPage(4,5)">Rom-coms 💌</button>
+    <button class="yes" onclick="nextPage(4,5)">Reality TV 👀</button>
+</div>
+
+<!-- QUESTION 4 -->
+<div class="page" id="page5">
+    <h2>☕ Talk Mode</h2>
+    <!-- Women drinking tea together -->
+    <img src="https://media.giphy.com/media/3o6ZsYyNQumUyS9t72/giphy.gif">
+    <p>Gossip session or deep life talks?</p>
+    <button class="yes" onclick="nextPage(5,6)">Gossip 💅</button>
+    <button class="yes" onclick="nextPage(5,6)">Deep life talks 🌙</button>
+</div>
+
+<!-- QUESTION 5 -->
+<div class="page" id="page6">
+    <h2>✨ Energy Check</h2>
+    <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif">
+    <p>Dance floor all night or couch chat?</p>
+    <button class="yes" onclick="nextPage(6,7)">Dance floor 💃</button>
+    <button class="yes" onclick="nextPage(6,7)">Couch chat 🛋️</button>
+</div>
+
+<!-- QUESTION 6 -->
+<div class="page" id="page7">
+    <h2>📸 Public or Private?</h2>
+    <img src="https://media.giphy.com/media/l3q2K5jinAlChoCLS/giphy.gif">
+    <p>Soft launch or hard launch?</p>
+    <button class="yes" onclick="nextPage(7,8)">Soft launch 🤫</button>
+    <button class="yes" onclick="nextPage(7,8)">Hard launch 📢</button>
+</div>
+
+<!-- QUESTION 7 -->
+<div class="page" id="page8">
+    <h2>🔥 Final Personality Test</h2>
+    <img src="https://media.giphy.com/media/26BRuo6sLetdllPAQ/giphy.gif">
+    <p>Cry over a boy or block and glow up?</p>
+    <button class="yes" onclick="nextPage(8,9)">Cry 😭</button>
+    <button class="yes" onclick="nextPage(8,9)">Block & Glow Up ✨</button>
+</div>
+
+<!-- FINAL QUESTION -->
+<div class="page" id="page9">
+    <h2>💖 Sacred Question</h2>
+    <p id="finalQuestion"></p>
+    <button class="yes" onclick="nextPage(9,10)">Yes 💍</button>
+    <button class="yes" onclick="nextPage(9,10)">Obviously Yes ✨</button>
+</div>
+
+<!-- DESTINY PAGE (UPDATED CUTE GALENTINE GIF) -->
+<div class="page" id="page10">
+    <h1>🌸 Destiny Revealed 🌸</h1>
+    <!-- Cute friends hugging/celebrating -->
+    <img src="https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif">
+    <p>
+        Your answers didn’t matter anyway...
+        <br><br>
+        You were the chosen one. 💖✨
+    </p>
+    <button class="yes" onclick="nextPage(10,11)">Accept Fate 💌</button>
+</div>
+
+<!-- CERTIFICATE -->
+<div class="page" id="page11">
+    <h2>💖 Official Galentine Bond 💖</h2>
+    <p>
+        <strong id="friendName"></strong> is now eternally bonded to Ray.
+    </p>
+    <p>Signed with glitter & chaos ✨</p>
+</div>
+
+<script>
+
+let storedName = "";
+
+function nextPage(current, next) {
+    document.getElementById("page"+current).classList.remove("active");
+    document.getElementById("page"+next).classList.add("active");
+
+    if (next === 9) {
+        document.getElementById("finalQuestion").innerText =
+            storedName + ", will you be my Galentine?";
+    }
+}
+
+function goToQuestions() {
+    let name = document.getElementById("nameInput").value;
+    if (name.trim() === "") return;
+
+    storedName = name;
+    document.getElementById("friendName").innerText = storedName;
+
+    nextPage(1,2);
+}
+
+</script>
+
+</body>
+</html>
